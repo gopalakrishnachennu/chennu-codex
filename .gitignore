@@ -1,0 +1,8 @@
+.session_profile/
+.env
+.env.*
+node_modules/
+*.log
+.DS_Store
+playwright/.auth/
+storageState.json

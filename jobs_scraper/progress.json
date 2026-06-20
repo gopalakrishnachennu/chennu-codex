@@ -1,0 +1,20 @@
+{
+  "processed": {
+    "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/Cloud-Engineer-I_R0115882": {
+      "status": "SUCCESS",
+      "applyDecision": "UNKNOWN",
+      "title": "Cloud Engineer I"
+    },
+    "https://bah.wd1.myworkdayjobs.com/BAH_Jobs/job/McLean-VA/DevOps-Engineer_R0242605": {
+      "status": "SUCCESS",
+      "applyDecision": "PARSE_ERROR",
+      "title": "DevOps Engineer"
+    },
+    "https://verily.wd1.myworkdayjobs.com/Verily_Careers/job/Raleigh-North-Carolina/Cloud-Engineer-III_REQ-643": {
+      "status": "SUCCESS",
+      "applyDecision": "PARSE_ERROR",
+      "title": "Cloud Engineer III"
+    }
+  },
+  "applyRows": []
+}

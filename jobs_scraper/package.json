@@ -1,0 +1,21 @@
+{
+  "name": "jobs-scraper",
+  "version": "1.0.0",
+  "description": "Playwright automation: scrape Workday JDs → ChatGPT MAAS classifier → APPLY sheet",
+  "main": "scraper.js",
+  "scripts": {
+    "start": "node scraper.js",
+    "test": "node scraper.js --test 3",
+    "install-browsers": "npx playwright install chromium"
+  },
+  "dependencies": {
+    "chrome-cookies-secure": "^3.0.2",
+    "exceljs": "^4.4.0",
+    "playwright": "^1.45.0"
+  },
+  "allowScripts": {
+    "keytar@7.9.0": true,
+    "sqlite3@5.1.7": true,
+    "tldjs@2.3.1": true
+  }
+}
