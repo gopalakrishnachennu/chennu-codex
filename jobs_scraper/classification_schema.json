@@ -1,0 +1,167 @@
+{
+  "type": "object",
+  "properties": {
+    "all_labels": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "strongest_label": { "type": "string" },
+    "other_labels": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "apply_decision": {
+      "type": "string",
+      "enum": ["APPLY", "DO_NOT_APPLY"]
+    },
+    "red_flags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "filters": {
+      "type": "object",
+      "properties": {
+        "domain_specialization": { "type": "boolean" }
+      },
+      "required": ["domain_specialization"],
+      "additionalProperties": false
+    },
+    "confidence_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "jd_maas_standard": {
+      "type": "object",
+      "properties": {
+        "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "status": { "type": "string", "enum": ["pass", "review", "fail"] },
+        "breakdown": {
+          "type": "object",
+          "properties": {
+            "matched_responsibilities": { "type": "array", "items": { "type": "string" } },
+            "matched_tools": { "type": "array", "items": { "type": "string" } },
+            "matched_production_signals": { "type": "array", "items": { "type": "string" } },
+            "penalties": { "type": "array", "items": { "type": "string" } },
+            "summary": { "type": "string" }
+          },
+          "required": [
+            "matched_responsibilities",
+            "matched_tools",
+            "matched_production_signals",
+            "penalties",
+            "summary"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": ["score", "status", "breakdown"],
+      "additionalProperties": false
+    },
+    "cloud": {
+      "type": "object",
+      "properties": {
+        "is_cloud_role": { "type": "boolean" },
+        "primary_cloud": { "type": "string" },
+        "cloud_providers": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["is_cloud_role", "primary_cloud", "cloud_providers"],
+      "additionalProperties": false
+    },
+    "domain_scores": {
+      "type": "object",
+      "properties": {
+        "database": { "type": "integer" },
+        "cloud_database": { "type": "integer" },
+        "network": { "type": "integer" },
+        "infrastructure": { "type": "integer" },
+        "platform": { "type": "integer" },
+        "automation": { "type": "integer" },
+        "devops": { "type": "integer" },
+        "cicd": { "type": "integer" },
+        "sre": { "type": "integer" },
+        "security": { "type": "integer" },
+        "devsecops": { "type": "integer" },
+        "system": { "type": "integer" },
+        "data": { "type": "integer" },
+        "mlops": { "type": "integer" },
+        "aiops": { "type": "integer" }
+      },
+      "required": [
+        "database",
+        "cloud_database",
+        "network",
+        "infrastructure",
+        "platform",
+        "automation",
+        "devops",
+        "cicd",
+        "sre",
+        "security",
+        "devsecops",
+        "system",
+        "data",
+        "mlops",
+        "aiops"
+      ],
+      "additionalProperties": false
+    },
+    "dominant_domains": { "type": "array", "items": { "type": "string" } },
+    "dominant_signals": {
+      "type": "object",
+      "properties": {
+        "database": { "type": "array", "items": { "type": "string" } },
+        "network": { "type": "array", "items": { "type": "string" } },
+        "infrastructure": { "type": "array", "items": { "type": "string" } },
+        "platform": { "type": "array", "items": { "type": "string" } },
+        "automation": { "type": "array", "items": { "type": "string" } },
+        "devops": { "type": "array", "items": { "type": "string" } },
+        "sre": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": [
+        "database",
+        "network",
+        "infrastructure",
+        "platform",
+        "automation",
+        "devops",
+        "sre"
+      ],
+      "additionalProperties": false
+    },
+    "decision_trace": {
+      "type": "object",
+      "properties": {
+        "top_score": { "type": "integer" },
+        "runner_up_score": { "type": "integer" },
+        "tie_break_applied": { "type": "boolean" },
+        "priority_rule_used": { "type": "string" },
+        "strong_signal_override": { "type": "boolean" }
+      },
+      "required": [
+        "top_score",
+        "runner_up_score",
+        "tie_break_applied",
+        "priority_rule_used",
+        "strong_signal_override"
+      ],
+      "additionalProperties": false
+    },
+    "rationale": { "type": "string" },
+    "rationale_formatted": { "type": "array", "items": { "type": "string" } }
+  },
+  "required": [
+    "all_labels",
+    "strongest_label",
+    "other_labels",
+    "apply_decision",
+    "red_flags",
+    "filters",
+    "confidence_score",
+    "jd_maas_standard",
+    "cloud",
+    "domain_scores",
+    "dominant_domains",
+    "dominant_signals",
+    "decision_trace",
+    "rationale",
+    "rationale_formatted"
+  ],
+  "additionalProperties": false
+}

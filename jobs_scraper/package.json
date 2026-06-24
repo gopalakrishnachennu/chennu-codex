@@ -1,16 +1,19 @@
 {
   "name": "jobs-scraper",
   "version": "1.0.0",
-  "description": "Playwright automation: scrape Workday JDs → ChatGPT MAAS classifier → APPLY sheet",
-  "main": "scraper.js",
+  "description": "CHENN Job Console: local JD classification with Codex, JSON history, and CSV export",
+  "main": "server.js",
   "scripts": {
-    "start": "node scraper.js",
-    "test": "node scraper.js --test 3",
+    "start": "node server.js",
+    "cli": "node scraper.js",
+    "test": "node --test test/*.test.js",
     "install-browsers": "npx playwright install chromium"
   },
   "dependencies": {
     "chrome-cookies-secure": "^3.0.2",
     "exceljs": "^4.4.0",
+    "express": "^5.1.0",
+    "multer": "^2.0.1",
     "playwright": "^1.45.0"
   },
   "allowScripts": {

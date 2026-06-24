@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0d0b">
+    <title>CHENN Job Console</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="noise"></div>
+    <main class="shell">
+      <header class="masthead">
+        <div class="brand-lockup">
+          <span class="eyebrow">LOCAL INTELLIGENCE SYSTEM // 1984 EDITION</span>
+          <h1>CHENN<span>_</span>JOB<br>CONSOLE</h1>
+        </div>
+        <div class="system-card">
+          <span class="status-light"></span>
+          <div>
+            <b>CODEX LINK</b>
+            <small>CHATGPT AUTH / LOCAL MODE</small>
+          </div>
+        </div>
+      </header>
+
+      <section class="hero-grid">
+        <article class="panel intake-panel">
+          <div class="panel-label">01 / INPUT DECK</div>
+          <h2>Feed the machine.</h2>
+          <p>Upload a job file for automatic scraping, or paste one complete job description and skip Chrome scraping.</p>
+
+          <form id="upload-form">
+            <div class="mode-switch" role="tablist" aria-label="Input mode">
+              <button class="mode-button" id="file-mode-button" type="button" role="tab" aria-selected="false">FILE BATCH</button>
+              <button class="mode-button active" id="paste-mode-button" type="button" role="tab" aria-selected="true">PASTE JD</button>
+            </div>
+
+            <div class="input-mode" id="file-mode">
+              <label class="drop-zone" id="drop-zone" for="jobs-file">
+                <input id="jobs-file" name="jobsFile" type="file" accept=".csv,.xlsx" hidden>
+                <span class="disk-icon">▣</span>
+                <strong id="file-label">INSERT DATA DISK</strong>
+                <small>CSV / XLSX · MAX 25MB</small>
+              </label>
+              <div id="mapping-preview" class="mapping-preview">
+                CODEX WILL INSPECT HEADERS + SAMPLE VALUES AFTER UPLOAD
+              </div>
+              <div class="batch-options">
+                <label>
+                  PARALLEL JOBS
+                  <select id="batch-concurrency" name="concurrency">
+                    <option value="2">2 — Conservative</option>
+                    <option value="3" selected>3 — Recommended</option>
+                    <option value="4">4 — Fast</option>
+                    <option value="5">5 — Maximum</option>
+                  </select>
+                </label>
+                <label class="auto-submit-option">
+                  <input id="auto-submit" name="autoSubmit" type="checkbox">
+                  <span>AUTO-SUBMIT APPLY TO MAAS</span>
+                  <small>Review first is the default</small>
+                </label>
+              </div>
+            </div>
+
+            <div class="input-mode active" id="paste-mode">
+              <div class="metadata-grid">
+                <label>JOB TITLE<input id="job-title" name="jobTitle" placeholder="Optional"></label>
+                <label>COMPANY<input id="company" name="company" placeholder="Optional"></label>
+                <label>LOCATION<input id="location" name="location" placeholder="Optional"></label>
+                <label>JOB ID<input id="job-id" name="jobId" placeholder="Auto from URL/JD"></label>
+                <label class="url-field">
+                  JOB URL
+                  <span class="url-control">
+                    <input id="job-url" name="jobUrl" type="url" placeholder="Paste URL to fetch JD">
+                    <button id="fetch-jd-button" type="button">FETCH JD</button>
+                  </span>
+                </label>
+              </div>
+              <label class="jd-label" for="jd-text">FULL JOB DESCRIPTION</label>
+              <textarea id="jd-text" name="jdText" placeholder="Paste the complete job description here..."></textarea>
+              <div class="paste-status">
+                <span id="metadata-status">PASTE A FULL PAGE — DETAILS AUTO-DETECTED</span>
+                <span><span id="character-count">0</span> CHARACTERS</span>
+              </div>
+            </div>
+
+            <button class="launch-button" type="submit">
+              <span id="launch-label">CLASSIFY JD</span>
+              <b>↗</b>
+            </button>
+          </form>
+          <p class="error-message" id="error-message" role="alert"></p>
+        </article>
+
+        <article class="panel monitor-panel">
+          <div class="panel-label">02 / LIVE MONITOR</div>
+          <div class="monitor-top">
+            <div>
+              <span class="tiny-label">SYSTEM STATE</span>
+              <strong id="run-state">STANDBY</strong>
+            </div>
+            <div class="counter"><span id="current-count">00</span>/<span id="total-count">00</span></div>
+          </div>
+          <div class="progress-track"><div id="progress-bar"></div></div>
+          <div class="terminal">
+            <span class="prompt">C:\CHENN&gt;</span>
+            <span id="run-message">AWAITING JOB DESCRIPTION</span><i></i>
+          </div>
+          <div class="active-job" id="active-job">NO ACTIVE JOB</div>
+          <div class="queue-meta">
+            <span id="queue-batch">BATCH 0/0</span>
+            <span id="queue-eta">ETA —</span>
+            <span id="queue-workers">0 WORKERS</span>
+          </div>
+          <div class="queue-actions">
+            <button id="pause-run-button" type="button" disabled>PAUSE</button>
+            <button id="resume-run-button" type="button" disabled>RESUME</button>
+            <button id="retry-run-button" type="button" disabled>RETRY ERRORS</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="metrics">
+        <div><span>APPROVED</span><strong id="apply-count">00</strong></div>
+        <div><span>REJECTED</span><strong id="reject-count">00</strong></div>
+        <div><span>ERRORS</span><strong id="error-count">00</strong></div>
+        <div><span>SKIPPED</span><strong id="skip-count">00</strong></div>
+        <a id="download-button" class="download disabled" href="#">
+          <span>EXPORT REPORT</span>
+          <strong>.CSV ↓</strong>
+        </a>
+      </section>
+
+      <section class="maas-strip">
+        <div>
+          <span>MIDHTECH / MAAS DELIVERY LINK</span>
+          <strong id="maas-status">NOT CONNECTED</strong>
+        </div>
+        <p id="maas-message">Connect once, then submit approved jobs from the ledger or history.</p>
+        <div class="maas-actions">
+          <button id="connect-maas-button" type="button">CHECK HEADLESS</button>
+          <button id="login-maas-visible-button" type="button">LOGIN MAAS VISIBLE</button>
+        </div>
+      </section>
+
+      <section class="panel results-panel">
+        <div class="results-heading">
+          <div>
+            <div class="panel-label">03 / CLASSIFIED OUTPUT</div>
+            <h2>Decision ledger</h2>
+          </div>
+          <span id="result-count">0 RECORDS</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Decision</th>
+                <th>Role / Company</th>
+                <th>Classification</th>
+                <th>Score</th>
+                <th>Reason</th>
+              </tr>
+            </thead>
+            <tbody id="results-body">
+              <tr class="empty-row"><td colspan="5">NO SIGNALS RECEIVED</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="output-grid">
+        <article class="panel json-panel">
+          <div class="panel-label">04 / JSON OUTPUT</div>
+          <div class="section-toolbar">
+            <div>
+              <h2>Raw signal.</h2>
+              <p id="json-context">Run a classification or choose a history item.</p>
+            </div>
+            <button id="copy-json-button" class="copy-button" type="button" disabled>COPY JSON</button>
+          </div>
+          <pre id="json-output">{
+  "status": "AWAITING_CLASSIFICATION"
+}</pre>
+        </article>
+
+        <article class="panel history-panel">
+          <div class="panel-label">05 / LOCAL ARCHIVE</div>
+          <div class="section-toolbar">
+            <div>
+              <h2>Recent history.</h2>
+              <p>Saved locally across restarts.</p>
+            </div>
+            <span id="history-count" class="history-count">0 SAVED</span>
+          </div>
+          <div id="history-list" class="history-list">
+            <div class="history-empty">NO SAVED CLASSIFICATIONS</div>
+          </div>
+        </article>
+      </section>
+
+      <footer>
+        <span>CHENN OPERATIONS TERMINAL</span>
+        <span>NO API KEY · NO CLOUD FILE STORAGE · CODEX CLI</span>
+      </footer>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

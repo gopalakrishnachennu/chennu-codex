@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "properties": {
+    "header_row": { "type": "integer", "minimum": 1 },
+    "url_column": { "type": "integer", "minimum": 1 },
+    "title_column": { "type": "integer", "minimum": 0 },
+    "company_column": { "type": "integer", "minimum": 0 },
+    "location_column": { "type": "integer", "minimum": 0 },
+    "id_column": { "type": "integer", "minimum": 0 },
+    "confidence": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "reasoning": { "type": "string" }
+  },
+  "required": [
+    "header_row",
+    "url_column",
+    "title_column",
+    "company_column",
+    "location_column",
+    "id_column",
+    "confidence",
+    "reasoning"
+  ],
+  "additionalProperties": false
+}

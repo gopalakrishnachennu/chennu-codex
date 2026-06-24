@@ -6,3 +6,7 @@ node_modules/
 .DS_Store
 playwright/.auth/
 storageState.json
+jobs_scraper/runtime/
+jobs_scraper/uploads/
+jobs_scraper/chatgpt_cookies.json
+jobs_scraper/.maas_profile/
